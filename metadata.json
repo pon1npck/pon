@@ -1,0 +1,6 @@
+{
+  "name": "Koh Yao Noi",
+  "description": "Local travel guide for Koh Yao Noi featuring categories, all island spots, interactive maps, place details, and tourist support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

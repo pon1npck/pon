@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Koh Yao Noi</string>
+    <string name="app_title_full">Koh Yao Noi Local Guide</string>
+
+    <!-- Bottom Nav Tabs -->
+    <string name="nav_guide">Koh Yao Noi Loc&#8230;</string>
+    <string name="nav_all">All Around Koh Y&#8230;</string>
+    <string name="nav_maps">Maps</string>
+    <string name="nav_support">Support Us</string>
+
+    <!-- Search & Filters -->
+    <string name="search_placeholder">ค้นหา</string>
+    <string name="search_clear">Clear search</string>
+    <string name="filter_all">All</string>
+    <string name="filter_favorites">Favorites</string>
+    <string name="empty_search_title">No places found</string>
+    <string name="empty_search_subtitle">Try searching in English or Thai, or clearing the active filter.</string>
+    <string name="cd_previous_page">Previous page</string>
+    <string name="cd_next_page">Next page</string>
+    <plurals name="page_summary_format">
+        <item quantity="one">Page %1$d / %2$d (%3$d place)</item>
+        <item quantity="other">Page %1$d / %2$d (%3$d places)</item>
+    </plurals>
+
+    <!-- Home Screen -->
+    <string name="hero_banner_desc">Koh Yao Noi coastline and hornbills</string>
+    <string name="app_emblem_desc">Koh Yao Noi Local Guide Emblem</string>
+    <string name="video_play_cd">Play video</string>
+    <string name="video_pause_cd">Pause video</string>
+    <string name="video_mute_cd">Mute video</string>
+    <string name="video_unmute_cd">Unmute video</string>
+
+    <!-- Maps & Category -->
+    <string name="maps_screen_title">Maps</string>
+    <string name="maps_click_hint">Click to go Maps!!!</string>
+    <plurals name="place_count_format">
+        <item quantity="one">%1$d Place</item>
+        <item quantity="other">%1$d Places</item>
+    </plurals>
+    <string name="recenter_map">Recenter map</string>
+    <string name="view_details">View Details</string>
+    <string name="cd_zoom_in">Zoom in</string>
+    <string name="cd_zoom_out">Zoom out</string>
+
+    <!-- Place Detail -->
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_favorite">Toggle favorite</string>
+    <string name="cd_share">Share place</string>
+    <string name="action_directions">Directions</string>
+    <string name="action_call">Call</string>
+    <string name="action_social">Social / Web</string>
+    <string name="section_about">About This Place</string>
+    <string name="section_location">Location &amp; Coordinates</string>
+    <string name="section_contact">Contact &amp; Links</string>
+    <string name="no_description_fallback">Explore %1$s on Koh Yao Noi. Tap Directions below to navigate directly to its coordinates.</string>
+
+    <!-- Support Us -->
+    <string name="support_headline">Enjoy Koh Yao Noi?\nHelp Us Keep This Guide Free!</string>
+    <string name="support_body">We are a small, local team dedicated to providing accurate, up-to-date travel info. Your support directly funds local explorations, map updates and curated local gems. Every coconut counts! Thank you!</string>
+    <string name="support_foreign_title">For Foreign Tourists</string>
+    <string name="support_foreign_subtitle">Support via Ko-fi</string>
+    <string name="kofi_badge_cd">Support Koh Yao Noi Local Guide on Ko-fi</string>
+    <string name="support_thai_title">For Thai Tourists</string>
+    <string name="support_thai_subtitle">Scan To Support</string>
+    <string name="support_promptpay_label">PromptPay • สนับสนุนทีมงานเกาะยาวน้อย</string>
+    <string name="support_promptpay_hint">Save QR or tap to copy island guide support ID</string>
+    <string name="support_promptpay_cd">Thai QR Payment PromptPay QR code</string>
+    <string name="action_close">Close</string>
+    <string name="copied_feedback">Copied to clipboard</string>
+
+    <!-- Add / Edit Place & Admin Passcode -->
+    <string name="menu_add_place">Add New Location</string>
+    <string name="cd_all_places_menu">เมนูเพิ่มเติมหน้า All Around Koh Yao Noi</string>
+    <string name="menu_admin_unlock">ปลดล็อก Admin (Passcode)</string>
+    <string name="menu_admin_lock">ล็อกโหมด Admin</string>
+    <string name="admin_unlocked_subtitle">โหมด Admin เปิดใช้งานอยู่</string>
+    <string name="admin_dialog_title">ยืนยันรหัสผ่าน Admin</string>
+    <string name="admin_dialog_message">กรอกรหัสผ่าน Admin Passcode เพื่อเพิ่ม แก้ไข และบันทึกรายการสถานที่</string>
+    <string name="field_admin_passcode">Admin Passcode</string>
+    <string name="cd_toggle_passcode_visibility">Toggle passcode visibility</string>
+    <string name="action_verify_passcode">ยืนยัน</string>
+    <string name="error_passcode_required">กรุณากรอกรหัสผ่าน Admin Passcode</string>
+    <string name="error_invalid_passcode">รหัสผ่าน Admin ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</string>
+    <string name="admin_unlocked_toast">ปลดล็อกสิทธิ์ Admin เรียบร้อยแล้ว</string>
+    <string name="add_place_title">เพิ่มสถานที่ใหม่</string>
+    <string name="edit_place_title">แก้ไขสถานที่</string>
+    <string name="field_place_name">ชื่อสถานที่ (จำเป็น) *</string>
+    <string name="field_place_name_th">ชื่อภาษาไทย (ไม่บังคับ)</string>
+    <string name="field_category">หมวดหมู่ *</string>
+    <string name="field_description">รายละเอียด (ไม่บังคับ)</string>
+    <string name="field_latitude">ละติจูด (เช่น 8.132)</string>
+    <string name="field_longitude">ลองจิจูด (เช่น 98.605)</string>
+    <string name="field_image_url">วางลิงก์รูปภาพ (ไม่บังคับ)</string>
+    <string name="section_photos_max">รูปภาพสถานที่ (สูงสุด %1$d รูป)</string>
+    <string name="photo_count_badge">%1$d / %2$d</string>
+    <string name="photo_cover_badge">รูปหลัก</string>
+    <string name="action_pick_photos">เลือกรูปจากเครื่อง</string>
+    <string name="action_add_photo_url">เพิ่มรูป</string>
+    <string name="photos_limit_reached">ใส่รูปภาพครบสูงสุด %1$d รูปแล้ว (ลบบางรูปออกก่อนเพื่อเพิ่มใหม่)</string>
+    <string name="error_max_photos">สามารถใส่รูปภาพได้สูงสุดไม่เกิน %1$d รูป</string>
+    <string name="cd_remove_photo">ลบรูปภาพ</string>
+    <string name="field_contact_no">เบอร์โทรศัพท์ (ไม่บังคับ)</string>
+    <string name="field_social_url">เว็บไซต์ / โซเชียลมีเดีย (ไม่บังคับ)</string>
+    <string name="action_save_place">บันทึกสถานที่</string>
+    <string name="action_update_place">อัปเดตสถานที่</string>
+    <string name="action_cancel">ยกเลิก</string>
+    <string name="action_edit">แก้ไข</string>
+    <string name="action_delete">ลบ</string>
+    <string name="badge_my_place">My Place</string>
+    <string name="place_added_success">เพิ่มสถานที่ใหม่เรียบร้อยแล้ว</string>
+    <string name="place_updated_success">อัปเดตข้อมูลสถานที่แล้ว</string>
+    <string name="place_deleted_success">ลบสถานที่เรียบร้อยแล้ว</string>
+    <string name="delete_place_confirm_title">ลบสถานที่นี้?</string>
+    <string name="delete_place_confirm_msg">คุณต้องการลบ "%1$s" ออกจากรายการสถานที่ของคุณหรือไม่</string>
+    <string name="error_name_required">กรุณากรอกชื่อสถานที่ (1–120 ตัวอักษร)</string>
+    <string name="error_invalid_lat">ละติจูดต้องอยู่ระหว่าง -90 ถึง 90</string>
+    <string name="error_invalid_lng">ลองจิจูดต้องอยู่ระหว่าง -180 ถึง 180</string>
+</resources>

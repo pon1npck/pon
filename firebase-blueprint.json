@@ -1,0 +1,205 @@
+{
+  "entities": {
+    "SharedPlace": {
+      "title": "SharedPlace",
+      "description": "An admin-added Koh Yao Noi place synced in real time across all users.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Place display name in English or local title (1..120 chars)."
+        },
+        "nameThai": {
+          "type": "string",
+          "description": "Optional Thai or local place name (0..120 chars)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Place category name (1..60 chars)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional description about the place (0..1000 chars)."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Optional WGS84 latitude (-90..90)."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Optional WGS84 longitude (-180..180)."
+        },
+        "primaryImageUrl": {
+          "type": "string",
+          "description": "Optional primary cover URL (<=1000 chars) or compressed inline image data URI (<=180000 chars)."
+        },
+        "imageUrls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "description": "Up to 5 place photo URLs or compressed uploaded image data URIs in display order."
+        },
+        "contactNo": {
+          "type": "string",
+          "description": "Optional contact phone number (0..60 chars)."
+        },
+        "socialMediaUrl": {
+          "type": "string",
+          "description": "Optional social media or website URL (0..500 chars)."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Required catalog visibility flag ('public') readable by all signed-in users."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "UID of the authenticated admin who created or last edited the document."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned last modification timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "name",
+        "category",
+        "visibility",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SharedPlaceOverride": {
+      "title": "SharedPlaceOverride",
+      "description": "Admin-edited overrides for bundled guide places synced in real time across all users.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Updated place display name (1..120 chars)."
+        },
+        "nameThai": {
+          "type": "string",
+          "description": "Optional updated Thai or local place name (0..120 chars)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Updated category name (1..60 chars)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional updated description (0..1000 chars)."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Optional WGS84 latitude (-90..90)."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Optional WGS84 longitude (-180..180)."
+        },
+        "primaryImageUrl": {
+          "type": "string",
+          "description": "Optional primary cover image URL (0..500 chars)."
+        },
+        "imageUrls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "description": "Up to 5 updated photo URLs in display order."
+        },
+        "contactNo": {
+          "type": "string",
+          "description": "Optional updated phone number (0..60 chars)."
+        },
+        "socialMediaUrl": {
+          "type": "string",
+          "description": "Optional updated social media or website URL (0..500 chars)."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "description": "Required catalog visibility flag ('public') readable by all signed-in users."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "UID of the authenticated admin who created or last edited the override."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned last modification timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "name",
+        "category",
+        "visibility",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin record managed by the bootstrapped owner account.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Email of the authorized admin account."
+        },
+        "grantedByUid": {
+          "type": "string",
+          "description": "UID of the bootstrapped admin who granted access."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned grant timestamp."
+        }
+      },
+      "required": [
+        "email",
+        "grantedByUid",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/shared_places/{placeId}": {
+      "schema": {
+        "$ref": "#/entities/SharedPlace"
+      },
+      "description": "Shared admin-added Koh Yao Noi places broadcast in real time to all signed-in users."
+    },
+    "/shared_place_overrides/{placeId}": {
+      "schema": {
+        "$ref": "#/entities/SharedPlaceOverride"
+      },
+      "description": "Shared admin edits for bundled Koh Yao Noi catalog places broadcast in real time to all signed-in users."
+    },
+    "/admins/{userId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Authorized admin role registry managed exclusively by the bootstrapped owner account."
+    }
+  }
+}

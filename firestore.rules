@@ -1,0 +1,183 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isBootstrappedAdmin() {
+      return isSignedIn() &&
+             request.auth.token.email_verified == true &&
+             (request.auth.token.email == 'kynlocalguide@gmail.com' ||
+              request.auth.token.email == 'pon1npck@gmail.com');
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() ||
+             (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidImageValue(val) {
+      return val is string &&
+             (
+               val == '' ||
+               (val.matches('^https?://.*') && val.size() <= 1000) ||
+               (val.matches('^data:image/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$') && val.size() <= 180000)
+             );
+    }
+
+    function isValidImageUrlsList(urls) {
+      return urls is list &&
+             urls.size() <= 5 &&
+             (urls.size() < 1 || isValidImageValue(urls[0])) &&
+             (urls.size() < 2 || isValidImageValue(urls[1])) &&
+             (urls.size() < 3 || isValidImageValue(urls[2])) &&
+             (urls.size() < 4 || isValidImageValue(urls[3])) &&
+             (urls.size() < 5 || isValidImageValue(urls[4]));
+    }
+
+    function isValidSharedPlacePayload(data) {
+      return data.name is string &&
+             data.name.size() >= 1 &&
+             data.name.size() <= 120 &&
+             data.category is string &&
+             data.category.size() >= 1 &&
+             data.category.size() <= 60 &&
+             data.visibility == 'public' &&
+             data.updatedByUid is string &&
+             data.updatedByUid == request.auth.uid &&
+             (!('nameThai' in data) || (data.nameThai is string && data.nameThai.size() <= 120)) &&
+             (!('description' in data) || (data.description is string && data.description.size() <= 1000)) &&
+             (!('primaryImageUrl' in data) || isValidImageValue(data.primaryImageUrl)) &&
+             (!('imageUrls' in data) || isValidImageUrlsList(data.imageUrls)) &&
+             (!('contactNo' in data) || (data.contactNo is string && data.contactNo.size() <= 60)) &&
+             (!('socialMediaUrl' in data) || (data.socialMediaUrl is string && data.socialMediaUrl.size() <= 500)) &&
+             (!('latitude' in data) || (data.latitude is number && data.latitude >= -90.0 && data.latitude <= 90.0)) &&
+             (!('longitude' in data) || (data.longitude is number && data.longitude >= -180.0 && data.longitude <= 180.0)) &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function hasOnlyAllowedCreateKeys(data) {
+      return data.keys().hasAll(['name', 'category', 'visibility', 'updatedByUid', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly([
+               'name',
+               'nameThai',
+               'category',
+               'description',
+               'latitude',
+               'longitude',
+               'primaryImageUrl',
+               'imageUrls',
+               'contactNo',
+               'socialMediaUrl',
+               'visibility',
+               'updatedByUid',
+               'createdAt',
+               'updatedAt'
+             ]);
+    }
+
+    function hasOnlyAllowedUpdateKeys() {
+      return incoming().diff(existing()).affectedKeys().hasOnly([
+        'name',
+        'nameThai',
+        'category',
+        'description',
+        'latitude',
+        'longitude',
+        'primaryImageUrl',
+        'imageUrls',
+        'contactNo',
+        'socialMediaUrl',
+        'visibility',
+        'updatedByUid',
+        'updatedAt'
+      ]);
+    }
+
+    // Public guide catalog: anyone (signed in or guest) can read public entries in real time;
+    // only verified admins (kynlocalguide@gmail.com, pon1npck@gmail.com, or /admins/{uid}) can write.
+    match /shared_places/{placeId} {
+      allow get: if isValidId(placeId) && (existing().visibility == 'public' || isAdmin());
+      allow list: if existing().visibility == 'public';
+
+      allow create: if isAdmin() &&
+                       isValidId(placeId) &&
+                       hasOnlyAllowedCreateKeys(incoming()) &&
+                       isValidSharedPlacePayload(incoming());
+
+      allow update: if isAdmin() &&
+                       isValidId(placeId) &&
+                       isValidSharedPlacePayload(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       hasOnlyAllowedUpdateKeys();
+
+      allow delete: if isAdmin() && isValidId(placeId);
+    }
+
+    match /shared_place_overrides/{placeId} {
+      allow get: if isValidId(placeId) && (existing().visibility == 'public' || isAdmin());
+      allow list: if existing().visibility == 'public';
+
+      allow create: if isAdmin() &&
+                       isValidId(placeId) &&
+                       hasOnlyAllowedCreateKeys(incoming()) &&
+                       isValidSharedPlacePayload(incoming());
+
+      allow update: if isAdmin() &&
+                       isValidId(placeId) &&
+                       isValidSharedPlacePayload(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       hasOnlyAllowedUpdateKeys();
+
+      allow delete: if isAdmin() && isValidId(placeId);
+    }
+
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isBootstrappedAdmin() &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['email', 'grantedByUid', 'createdAt']) &&
+                       incoming().keys().hasOnly(['email', 'grantedByUid', 'createdAt']) &&
+                       incoming().email is string &&
+                       incoming().email.size() >= 3 &&
+                       incoming().email.size() <= 160 &&
+                       incoming().grantedByUid == request.auth.uid &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time;
+
+      allow update: if isBootstrappedAdmin() &&
+                       isValidId(userId) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().email is string &&
+                       incoming().email.size() >= 3 &&
+                       incoming().email.size() <= 160 &&
+                       incoming().grantedByUid == request.auth.uid &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['email', 'grantedByUid']);
+
+      allow delete: if isBootstrappedAdmin() && isValidId(userId);
+    }
+  }
+}
